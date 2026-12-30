@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from actl_name_topics import text
+from orberad_name_topics import text
 
 KEY = "sk-ant-" + "a1" * 20
 

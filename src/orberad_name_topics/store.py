@@ -6,7 +6,7 @@ from collections.abc import Callable, Collection
 from datetime import UTC, datetime
 from typing import Any
 
-from agentctl_core.kernel.store import JsonStore
+from orberad.kernel.store import JsonStore
 
 KEEP_S = 604800.0  # seven days
 _TOUCH_S = 86400.0  # how stale `seen_at` of a live agent may get

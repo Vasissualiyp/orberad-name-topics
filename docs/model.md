@@ -5,21 +5,21 @@ or is read on the server can only be set there; the web page refuses it.
 
 ## Keys
 
-| Key | For | Meaning |
-|---|---|---|
-| `kind` | both | `"http"` or `"command"` |
-| `model` | both | model name (required for http; fills `{model}` in a command) |
-| `url` | http | `https://…`, or `http://` to this computer |
-| `api` | http | `"openai"` (`{url}/chat/completions`, default) or `"ollama"` (`{url}/api/chat`) |
-| `key_file` | http | file with a bearer token, readable by you only (`chmod 600`) |
-| `key_env` | http | or the name of an environment variable with the token |
-| `allow_http` | http | allow `http://` to another computer (the text travels unencrypted) |
-| `command` | command | the program and its arguments; `{prompt}`, `{system}`, `{model}` are replaced |
-| `output` | command | `"text"` (default), `"opencode-json"` or `"claude-json"` |
-| `env` | command | more environment variables for the program |
-| `timeout_s` | both | 1..600, default 60 |
-| `max_output` | both | bytes read from the answer, 1024..1048576, default 65536 |
-| `max_tokens` | http | 16..4096, default 200 |
+| Key          | For     | Meaning                                                                         |
+| ------------ | ------- | ------------------------------------------------------------------------------- |
+| `kind`       | both    | `"http"` or `"command"`                                                         |
+| `model`      | both    | model name (required for http; fills `{model}` in a command)                    |
+| `url`        | http    | `https://…`, or `http://` to this computer                                      |
+| `api`        | http    | `"openai"` (`{url}/chat/completions`, default) or `"ollama"` (`{url}/api/chat`) |
+| `key_file`   | http    | file with a bearer token, readable by you only (`chmod 600`)                    |
+| `key_env`    | http    | or the name of an environment variable with the token                           |
+| `allow_http` | http    | allow `http://` to another computer (the text travels unencrypted)              |
+| `command`    | command | the program and its arguments; `{prompt}`, `{system}`, `{model}` are replaced   |
+| `output`     | command | `"text"` (default), `"opencode-json"` or `"claude-json"`                        |
+| `env`        | command | more environment variables for the program                                      |
+| `timeout_s`  | both    | 1..600, default 60                                                              |
+| `max_output` | both    | bytes read from the answer, 1024..1048576, default 65536                        |
+| `max_tokens` | http    | 16..4096, default 200                                                           |
 
 ## Ollama on this computer
 

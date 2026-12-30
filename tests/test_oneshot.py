@@ -8,9 +8,9 @@ from pathlib import Path
 
 import pytest
 
-from actl_name_topics import oneshot
-from actl_name_topics.oneshot import OneShotError, ask, backend_from, extract_json
 from fakes.model import FakeModel, Reply
+from orberad_name_topics import oneshot
+from orberad_name_topics.oneshot import OneShotError, ask, backend_from, extract_json
 
 
 def code_of(fn, *args, **kwargs) -> str:
@@ -142,15 +142,15 @@ def test_prompt_as_one_argument_runs_nothing(tmp_path: Path) -> None:
 def test_empty_directory_and_clean_environment(tmp_path: Path) -> None:
     seen = tmp_path / "seen"
     backend = program(tmp_path, f'pwd > "{seen}"; ls -A >> "{seen}"; env', env={"EXTRA_ONE": "yes"})
-    env = {**os.environ, "ACTL_AGENT": "x", "ACTL_HOME": "y", "TMUX": "t", "TMUX_PANE": "p"}
+    env = {**os.environ, "ORBERAD_AGENT": "x", "ORBERAD_HOME": "y", "TMUX": "t", "TMUX_PANE": "p"}
     env["OPENCODE_X"] = "z"
     reply = ask(backend, "s", "p", env=env)
     names = {line.partition("=")[0] for line in reply.splitlines()}
-    assert not names & {"ACTL_AGENT", "ACTL_HOME", "TMUX", "TMUX_PANE", "OPENCODE_X"}
+    assert not names & {"ORBERAD_AGENT", "ORBERAD_HOME", "TMUX", "TMUX_PANE", "OPENCODE_X"}
     assert "EXTRA_ONE=yes" in reply and "PATH" in names
     lines = seen.read_text().splitlines()
     assert len(lines) == 1  # nothing in it
-    assert "actl-oneshot-" in lines[0] and not Path(lines[0]).exists()
+    assert "orberad-oneshot-" in lines[0] and not Path(lines[0]).exists()
 
 
 def test_clean_env_keeps_only_the_listed_names() -> None:

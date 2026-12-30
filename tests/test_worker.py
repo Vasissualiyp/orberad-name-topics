@@ -7,13 +7,13 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-from agentctl_core.kernel.clock import FakeClock
-from agentctl_core.kernel.store import JsonStore
+from orberad.kernel.clock import FakeClock
+from orberad.kernel.store import JsonStore
 
-from actl_name_topics import App, config
-from actl_name_topics.oneshot import OneShotError
-from actl_name_topics.store import TopicStore
-from actl_name_topics.worker import Pass
+from orberad_name_topics import App, config
+from orberad_name_topics.oneshot import OneShotError
+from orberad_name_topics.store import TopicStore
+from orberad_name_topics.worker import Pass
 
 MODEL = {"kind": "http", "url": "http://127.0.0.1:1", "model": "a-small-model"}
 
@@ -62,7 +62,7 @@ class World:
             ask=self.ask,
             publish=self.told.append,
             now=self.clock.now,
-            log=logging.getLogger("actl.name-topics"),
+            log=logging.getLogger("orberad.name-topics"),
         ).run
 
     def ask(self, _model, system: str, _prompt: str) -> str:

@@ -5,10 +5,10 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from agentctl_core.kernel.clock import FakeClock, parse
-from agentctl_core.kernel.store import JsonStore
+from orberad.kernel.clock import FakeClock, parse
+from orberad.kernel.store import JsonStore
 
-from actl_name_topics.store import TopicStore
+from orberad_name_topics.store import TopicStore
 
 DAY = 86400
 

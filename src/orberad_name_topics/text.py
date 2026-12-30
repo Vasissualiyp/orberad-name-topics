@@ -9,10 +9,10 @@ import unicodedata
 from collections.abc import Mapping
 from typing import Any
 
-from agentctl_core.kernel import redact
-from agentctl_core.kernel import text as ktext
+from orberad.kernel import redact
+from orberad.kernel import text as ktext
 
-from actl_name_topics.oneshot import extract_json
+from orberad_name_topics.oneshot import extract_json
 
 _STOP_WORDS = (
     "the and for with from into this that please can you fix add make use run test tests "

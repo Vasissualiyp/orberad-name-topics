@@ -12,8 +12,8 @@ import pytest
 
 pytest.importorskip("playwright.sync_api")
 
-from agentctl_core.testing import browser, plugins
-from agentctl_core.testing.web import ServerProcess
+from orberad.testing import browser, plugins
+from orberad.testing.web import ServerProcess
 from playwright.sync_api import expect
 
 pytestmark = pytest.mark.e2e
@@ -26,7 +26,7 @@ def test_the_plugins_page_shows_it_with_its_settings(tmp_path: Path) -> None:
     shots.mkdir(parents=True, exist_ok=True)
     home = plugins.home_with(TREE)
     cookies = None
-    with ServerProcess(env={"ACTL_HOME": str(home)}) as server:
+    with ServerProcess(env={"ORBERAD_HOME": str(home)}) as server:
         for size in ("DESKTOP", "PHONE"):
             for scheme in ("light", "dark"):
                 viewport = getattr(browser, size)

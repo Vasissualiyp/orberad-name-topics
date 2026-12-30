@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
-from actl_name_topics.store import TopicStore
+from orberad_name_topics.store import TopicStore
 
 # Published by the worker with {"refs": [ref]}: core computes the cards of `refs` again.
 CHANGED = "name-topics.changed"

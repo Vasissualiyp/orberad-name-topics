@@ -14,8 +14,8 @@ class App:
     """What the worker and the command share; the service "name-topics.app"."""
 
     def __init__(self, api: Any) -> None:
-        from actl_name_topics import config, oneshot
-        from actl_name_topics.store import TopicStore
+        from orberad_name_topics import config, oneshot
+        from orberad_name_topics.store import TopicStore
 
         self.api = api
         self.settings = config.parse(api.settings)
@@ -34,10 +34,10 @@ class App:
         self._pass.run()
 
     def _make_pass(self) -> Any:
-        from agentctl_core.model.types import Event
+        from orberad.model.types import Event
 
-        from actl_name_topics import web
-        from actl_name_topics.worker import Pass
+        from orberad_name_topics import web
+        from orberad_name_topics.worker import Pass
 
         for problem in (*self.settings.errors, self.settings.model_error):
             if problem:
@@ -64,7 +64,7 @@ class Contributor:
     optional: tuple[str, ...] = ()
 
     def register(self, api: Any) -> None:
-        from agentctl_core.kernel.contrib import (
+        from orberad.kernel.contrib import (
             AssetBundle,
             CardField,
             CliCommand,
@@ -72,7 +72,7 @@ class Contributor:
             Worker,
         )
 
-        from actl_name_topics import config, web
+        from orberad_name_topics import config, web
 
         app = App(api)
 
@@ -91,7 +91,7 @@ class Contributor:
         command = CliCommand(
             "name-topics",
             "topics and summaries beside agent names",
-            "actl_name_topics.cli:Command",
+            "orberad_name_topics.cli:Command",
             inside_agent="allow",
         )
         contribute("core.cli", command)

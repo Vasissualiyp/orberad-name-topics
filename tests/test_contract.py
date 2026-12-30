@@ -5,8 +5,8 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.testing import plugins
+from orberad.kernel.paths import Paths
+from orberad.testing import plugins
 
 TREE = Path(__file__).resolve().parent.parent
 
@@ -18,7 +18,7 @@ def test_the_tree_passes_the_check() -> None:
 @pytest.mark.parametrize("config", ["", "[plugins.name-topics]\nenabled = true\ninterval_s = 5\n"])
 def test_everything_is_registered(config: str, tmp_path: Path) -> None:
     home = tmp_path / "home-with-config"
-    paths = Paths.from_env({"ACTL_HOME": str(home)})
+    paths = Paths.from_env({"ORBERAD_HOME": str(home)})
     paths.config_dir.mkdir(parents=True)
     paths.config_file.write_text(config)
     found = plugins.boot_with(TREE, home=home)

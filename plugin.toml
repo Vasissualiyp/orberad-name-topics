@@ -25,4 +25,4 @@ files = ["<state>/plugins/name-topics/topics.json", "a key file named by model.k
 programs = ["the command named in model.command, when set (e.g. a coding harness in one-shot mode)"]
 
 [entry]
-python = "actl_name_topics:contributor"
+python = "orberad_name_topics:contributor"

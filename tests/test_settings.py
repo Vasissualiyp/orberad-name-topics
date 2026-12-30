@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.testing import plugins
-from agentctl_core.testing.web import ServerProcess, pair
+from orberad.kernel.paths import Paths
+from orberad.testing import plugins
+from orberad.testing.web import ServerProcess, pair
 
 TREE = Path(__file__).resolve().parent.parent
 MODEL = """[plugins.name-topics.model]
@@ -33,9 +33,9 @@ CONFIG_ONLY = (
 
 def test_a_saved_setting_is_read_at_the_next_boot() -> None:
     home = plugins.home_with(TREE)
-    Paths.from_env({"ACTL_HOME": str(home)}).config_file.write_text(MODEL)
+    Paths.from_env({"ORBERAD_HOME": str(home)}).config_file.write_text(MODEL)
     values = {"enabled": True, "max_per_day": 7, "model.model": "another-model"}
-    with ServerProcess(env={"ACTL_HOME": str(home)}) as server:
+    with ServerProcess(env={"ORBERAD_HOME": str(home)}) as server:
         owner = pair(server.url, server.pair_link)
         saved = owner.post("/api/settings", {"owner": "name-topics", "values": values})
         assert saved.status == 200, saved.body

@@ -7,7 +7,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass, fields
 from typing import Any
 
-from actl_name_topics import oneshot
+from orberad_name_topics import oneshot
 
 
 @dataclass(frozen=True)

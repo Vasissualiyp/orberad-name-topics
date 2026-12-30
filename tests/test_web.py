@@ -5,11 +5,11 @@ from __future__ import annotations
 from pathlib import Path
 from types import SimpleNamespace
 
-from agentctl_core.kernel.clock import FakeClock
-from agentctl_core.kernel.store import JsonStore
+from orberad.kernel.clock import FakeClock
+from orberad.kernel.store import JsonStore
 
-from actl_name_topics import web
-from actl_name_topics.store import TopicStore
+from orberad_name_topics import web
+from orberad_name_topics.store import TopicStore
 
 
 def make(tmp_path: Path) -> TopicStore:

@@ -13,9 +13,9 @@ import pytest
 
 pytest.importorskip("playwright.sync_api")
 
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.testing import browser, plugins
-from agentctl_core.testing.web import ServerProcess, pair
+from orberad.kernel.paths import Paths
+from orberad.testing import browser, plugins
+from orberad.testing.web import ServerProcess, pair
 from playwright.sync_api import expect
 
 from fakes.model import FakeModel, by_system
@@ -47,18 +47,18 @@ def test_the_badge_comes_to_an_open_list(tmp_path: Path, real_tmux_bin: str) -> 
         return by_system(system)
 
     home = plugins.home_with(TREE)
-    env = {**os.environ, "ACTL_HOME": str(home)}
+    env = {**os.environ, "ORBERAD_HOME": str(home)}
     work = tmp_path / "work"
     work.mkdir()
     with FakeModel(held) as model:
         Paths.from_env(env).config_file.write_text(CONFIG.format(url=model.url))
         task = "please fix the flaky invoice archive tests"
-        command = [sys.executable, "-P", "-m", "agentctl_core", "new", "-k", "fake"]
-        # the isolation fixture ends the tmux server of this ACTL_HOME only
-        env["ACTL_TMUX_BIN"] = real_tmux_bin
+        command = [sys.executable, "-P", "-m", "orberad", "new", "-k", "fake"]
+        # the isolation fixture ends the tmux server of this ORBERAD_HOME only
+        env["ORBERAD_TMUX_BIN"] = real_tmux_bin
         subprocess.run([*command, "-C", str(work), task], env=env, check=True, timeout=60)
         try:
-            with ServerProcess(env={"ACTL_HOME": str(home)}) as server:
+            with ServerProcess(env={"ORBERAD_HOME": str(home)}) as server:
                 _look_at_all(server, answer, shots)
         finally:
             answer.set()
@@ -67,7 +67,7 @@ def test_the_badge_comes_to_an_open_list(tmp_path: Path, real_tmux_bin: str) -> 
 
 def _end_tmux(env: dict, tmux: str) -> None:
     ident = json.loads((Paths.from_env(env).state_dir / "instance.json").read_text())["id"]
-    socket = Path(f"/tmp/actl-{os.getuid()}") / f"{ident}.sock"
+    socket = Path(f"/tmp/orberad-{os.getuid()}") / f"{ident}.sock"
     subprocess.run([tmux, "-S", str(socket), "kill-server"], capture_output=True, check=False)
 
 

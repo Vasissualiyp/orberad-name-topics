@@ -48,7 +48,7 @@ class Backend:
 
 
 SECRET_MODE_MASK = 0o077
-DROP_ENV_PREFIXES = ("ACTL_", "AGENTS_", "TMUX", "CLAUDE_CODE_", "CODEX_", "OPENCODE_")
+DROP_ENV_PREFIXES = ("ORBERAD_", "AGENTS_", "TMUX", "CLAUDE_CODE_", "CODEX_", "OPENCODE_")
 _KEPT = (
     "PATH HOME USER LOGNAME LANG LC_ALL LC_CTYPE TZ TMPDIR SHELL "
     "XDG_CONFIG_HOME XDG_DATA_HOME XDG_STATE_HOME XDG_CACHE_HOME SSL_CERT_FILE NIX_SSL_CERT_FILE"
@@ -371,7 +371,7 @@ def _ask_command(backend: Backend, system: str, prompt: str, env: Mapping[str, s
     stdin = b""
     if not any("{prompt}" in word for word in backend.command):
         stdin = f"{system}\n\n{prompt}".encode("utf-8", "replace")
-    with tempfile.TemporaryDirectory(prefix="actl-oneshot-", ignore_cleanup_errors=True) as cwd:
+    with tempfile.TemporaryDirectory(prefix="orberad-oneshot-", ignore_cleanup_errors=True) as cwd:
         status, stdout, stderr = run_bounded(
             argv,
             input=stdin,

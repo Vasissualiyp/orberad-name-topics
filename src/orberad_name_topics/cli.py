@@ -1,4 +1,4 @@
-"""`actl name-topics`: the cached topics, and one trial call of the configured model."""
+"""`orberad name-topics`: the cached topics, and one trial call of the configured model."""
 
 from __future__ import annotations
 
@@ -7,14 +7,14 @@ import json
 import unicodedata
 from typing import Any, TextIO
 
-from agentctl_core.agents import rails
-from agentctl_core.kernel import redact
-from agentctl_core.kernel import text as ktext
-from agentctl_core.kernel.errors import Refused
+from orberad.agents import rails
+from orberad.kernel import redact
+from orberad.kernel import text as ktext
+from orberad.kernel.errors import Refused
 
-from actl_name_topics import text
-from actl_name_topics.oneshot import OneShotError
-from actl_name_topics.store import number
+from orberad_name_topics import text
+from orberad_name_topics.oneshot import OneShotError
+from orberad_name_topics.store import number
 
 NO_MODEL = "no model configured: see [plugins.name-topics.model]"
 
@@ -120,7 +120,7 @@ def _ask_topic(app: Any, task: str) -> str:
 def _test(app: Any, args: argparse.Namespace, out: TextIO) -> int:
     # an agent must not spend the owner's model calls
     if rails.cli_actor().agent is not None:
-        raise Refused("inside_agent", "an agent cannot run `actl name-topics test`")
+        raise Refused("inside_agent", "an agent cannot run `orberad name-topics test`")
     if app.settings.model is None:
         why = app.settings.model_error
         raise Refused("bad_request", f"{NO_MODEL} ({why})" if why else NO_MODEL)

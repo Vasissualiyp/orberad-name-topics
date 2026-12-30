@@ -6,12 +6,12 @@ from collections.abc import Callable
 from logging import Logger
 from typing import Any
 
-from agentctl_core.kernel import clock, redact
+from orberad.kernel import clock, redact
 
-from actl_name_topics import text
-from actl_name_topics.config import Settings
-from actl_name_topics.oneshot import OneShotError
-from actl_name_topics.store import TopicStore, number
+from orberad_name_topics import text
+from orberad_name_topics.config import Settings
+from orberad_name_topics.oneshot import OneShotError
+from orberad_name_topics.store import TopicStore, number
 
 LOG_EVERY_S = 600.0
 
