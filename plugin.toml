@@ -1,0 +1,28 @@
+manifest = 1
+id = "name-topics"
+name = "Name topics"
+version = "0.1.0"
+description = "A topic of two or three words, or a short summary, beside each agent's name."
+license = "AGPL-3.0-or-later"
+
+[requires]
+core = ">=1.12,<2"
+
+[optional]
+
+[python]
+dependencies = []
+
+[system]
+commands = []
+services = [
+  { name = "model server", reason = "an OpenAI- or Ollama-compatible HTTP server that makes the topics (or use model.command)", optional = true, setting = "model.url" },
+]
+
+[uses]
+network = ["HTTP(S) POST to the model server named in [plugins.name-topics.model] url"]
+files = ["<state>/plugins/name-topics/topics.json", "a key file named by model.key_file (read only)", "a temporary empty directory per command call"]
+programs = ["the command named in model.command, when set (e.g. a coding harness in one-shot mode)"]
+
+[entry]
+python = "actl_name_topics:contributor"
