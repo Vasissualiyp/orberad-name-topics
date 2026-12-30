@@ -1,5 +1,7 @@
 # orberad-name-topics
 
+<img src="docs/orberad.svg" align="right" width="72" alt="The logo of Orberad">
+
 A short **topic** of one to three words beside each agent's name (`invoice tests`) and, if you ask
 for it, a **one-line summary** of what the agent is doing or asking. A plugin for
 [Orberad](https://github.com/Vasissualiyp/orberad).
